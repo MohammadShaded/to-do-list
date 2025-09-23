@@ -48,13 +48,13 @@ async function initTodos() {
     const local = loadLocal();
     if (local && Array.isArray(local) && local.length > 0) {
         state.todos = local;
-        render();
     } else {
         const apiTodos = await loadApi();
         state.todos = apiTodos.length > 0 ? apiTodos : [];
         saveLocal();
-        render();
     }
+    render();
+
 }
 
 function render() {
@@ -112,14 +112,12 @@ document.getElementById('searchInput').addEventListener('input', function (e) {
 document.getElementById('todoList').addEventListener('click', (e) => {
     const idx = e.target.dataset.index;
 
-    // Toggle completed
     if (e.target.type === 'checkbox' && idx !== undefined) {
         state.todos[idx].completed = e.target.checked;
         saveLocal();
         render();
     }
 
-    // Delete task
     if (e.target.classList.contains('deleteBtn')) {
         if (confirm('Delete this task?')) {
             state.todos.splice(idx, 1);
@@ -128,7 +126,6 @@ document.getElementById('todoList').addEventListener('click', (e) => {
         }
     }
 
-    // Start editing
     if (e.target.classList.contains('editBtn')) {
         const row = e.target.closest('tr');
         row.querySelector('.task-text').style.display = 'none';
@@ -137,7 +134,6 @@ document.getElementById('todoList').addEventListener('click', (e) => {
         row.querySelector('.saveBtn').style.display = 'inline-block';
     }
 
-    // Save edited task
     if (e.target.classList.contains('saveBtn')) {
         const row = e.target.closest('tr');
         const input = row.querySelector('.edit-input');
