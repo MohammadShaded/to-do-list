@@ -4,28 +4,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <header>
-        <h1>MY TODO list</h1>
-    </header>
+    <div class="container">
+        <header>
+            <h1>MY TODO LIST</h1>
+        </header>
 
-    <main>
-        <input type="text" id="todoInput" placeholder="Enter a new task">
-        <button id="addTodoBtn">Add Task</button>
-        <input type="text" id="searchInput" placeholder="Search tasks">
-        
-            
-        
-    </main>
+        <main>
+            <div class="input-section">
+                <input type="text" id="todoInput" placeholder="Enter a new task">
+                <button id="addTodoBtn">Add Task</button>
+                <input type="text" id="searchInput" placeholder="Search tasks">
+            </div>
 
-    <footer>
-        numbers of tasks: <span id="taskCount">0</span>
-    </footer>
+            <table>
+                <thead>
+                    <tr>
+                        <th data-label="#">#</th>
+                        <th data-label="Task">Task</th>
+                        <th data-label="Status">Status</th>
+                        <th data-label="Actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="todoList"></tbody>
+            </table>
+        </main>
 
+        <footer>
+            Total tasks: <span id="taskCount">0</span>
+        </footer>
+    </div>
+    
     <script src="script.js"></script>
 </body>
-
 </html>
